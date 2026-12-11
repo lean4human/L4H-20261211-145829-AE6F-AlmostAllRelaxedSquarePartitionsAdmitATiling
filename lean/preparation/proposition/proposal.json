@@ -1,0 +1,102 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $R_n$ count all multisets of total area $n^2$ of types $(a,b)$ with $1\\le a\\le b\\le n$.",
+      "id": "sorted-type-area",
+      "lean_fragment": "  let Multiplicities (n : ℕ) : Type := (Fin n × Fin n) → Fin (n * n + 1)\n  let isRelaxed (n : ℕ) (m : Multiplicities n) : Prop :=\n    (∀ t : Fin n × Fin n, t.2 < t.1 → (m t).val = 0) ∧\n      Finset.sum (Finset.univ : Finset (Fin n × Fin n))\n        (fun t => (m t).val * (t.1.val + 1) * (t.2.val + 1)) = n * n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$R_n=[x^{n^2}]\\prod_{1\\le a\\le b\\le n}(1-x^{ab})^{-1},$$\nwhere $[x^{n^2}]$ extracts the coefficient of $x^{n^2}$.",
+      "id": "relaxed-coefficient",
+      "lean_fragment": "  let relaxedCount (n : ℕ) : ℕ :=\n    Nat.card { m : Multiplicities n // isRelaxed n m }",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Each rectangle has positive integer side lengths. The type $(a,b)$ identifies a rectangle with its quarter-turn. A tiling uses axis-parallel rectangles with disjoint interiors whose union is the host square. Each multiset is counted once, regardless of how many placements realize it.",
+      "id": "tiling-and-multiset-count",
+      "lean_fragment": "  let isTileable (n : ℕ) (m : Multiplicities n) : Prop :=\n    let Copy : Type := Σ t : Fin n × Fin n, Fin ((m t).val)\n    ∃ place : Copy → (ℕ × ℕ) × Bool,\n      let leftEdge (i : Copy) : ℕ := (place i).1.1\n      let bottomEdge (i : Copy) : ℕ := (place i).1.2\n      let width (i : Copy) : ℕ :=\n        if (place i).2 = true then i.1.2.val + 1 else i.1.1.val + 1\n      let height (i : Copy) : ℕ :=\n        if (place i).2 = true then i.1.1.val + 1 else i.1.2.val + 1\n      let covers (i : Copy) (x y : ℕ) : Prop :=\n        leftEdge i ≤ x ∧ x < leftEdge i + width i ∧\n          bottomEdge i ≤ y ∧ y < bottomEdge i + height i\n      (∀ i : Copy, leftEdge i + width i ≤ n ∧ bottomEdge i + height i ≤ n) ∧\n        (∀ x y : Fin n, ∃ i : Copy,\n          covers i x.val y.val ∧\n            ∀ j : Copy, covers j x.val y.val → j = i)\n  let relaxedCount (n : ℕ) : ℕ :=\n    Nat.card { m : Multiplicities n // isRelaxed n m }\n  let tilingCount (n : ℕ) : ℕ :=\n    Nat.card { m : Multiplicities n // isRelaxed n m ∧ isTileable n m }",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Both counts include the multiset of $n^2$ unit squares.",
+      "id": "unit-square-positivity",
+      "lean_fragment": "  let Multiplicities (n : ℕ) : Type := (Fin n × Fin n) → Fin (n * n + 1)\n  let isRelaxed (n : ℕ) (m : Multiplicities n) : Prop :=\n    (∀ t : Fin n × Fin n, t.2 < t.1 → (m t).val = 0) ∧\n      Finset.sum (Finset.univ : Finset (Fin n × Fin n))\n        (fun t => (m t).val * (t.1.val + 1) * (t.2.val + 1)) = n * n\n  let isTileable (n : ℕ) (m : Multiplicities n) : Prop :=\n    let Copy : Type := Σ t : Fin n × Fin n, Fin ((m t).val)\n    ∃ place : Copy → (ℕ × ℕ) × Bool,\n      let leftEdge (i : Copy) : ℕ := (place i).1.1\n      let bottomEdge (i : Copy) : ℕ := (place i).1.2\n      let width (i : Copy) : ℕ :=\n        if (place i).2 = true then i.1.2.val + 1 else i.1.1.val + 1\n      let height (i : Copy) : ℕ :=\n        if (place i).2 = true then i.1.1.val + 1 else i.1.2.val + 1\n      let covers (i : Copy) (x y : ℕ) : Prop :=\n        leftEdge i ≤ x ∧ x < leftEdge i + width i ∧\n          bottomEdge i ≤ y ∧ y < bottomEdge i + height i\n      (∀ i : Copy, leftEdge i + width i ≤ n ∧ bottomEdge i + height i ≤ n) ∧\n        (∀ x y : Fin n, ∃ i : Copy,\n          covers i x.val y.val ∧\n            ∀ j : Copy, covers j x.val y.val → j = i)\n  let relaxedCount (n : ℕ) : ℕ :=\n    Nat.card { m : Multiplicities n // isRelaxed n m }\n  let tilingCount (n : ℕ) : ℕ :=\n    Nat.card { m : Multiplicities n // isRelaxed n m ∧ isTileable n m }",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is it true that\n$$\\lim_{n\\to\\infty}\\frac{p(n,n)}{R_n}=1?$$",
+      "id": "square-ratio-limit",
+      "lean_fragment": "  ∀ ε : ℝ, 0 < ε → ∃ N : ℕ, 1 ≤ N ∧\n    ∀ n : ℕ, N ≤ n → abs ((tilingCount n : ℝ) / (relaxedCount n : ℝ) - 1) < ε",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-b03821313741dc7db15a4d16cf85c0ed1f267bb3",
+  "reading": {
+    "en": {
+      "contribution": "The statement specifies the relaxed count by a finite generating product. The Lean target describes the same multisets and tilings using multiplicities and unit cells, then states the proposed ratio limit.",
+      "credit": "Krystian Gajdzica, Robin Visser, Maciej Zakarczemny, and Błażej Żmija pose the square comparison in the second item of Section Six. They cite Table Two of the earlier note by Gajdzica and Zakarczemny as numerical evidence.",
+      "motivation": "The authors ask whether the number of tileable rectangular piece multisets approaches the number of individually fitting multisets with relative error tending to zero as the side of the square grows. The shared leading logarithmic term leaves this question open.",
+      "statement": "For each positive integer $n$, let $p(n,n)$ count the multisets of rectangle types that can tile the $n\\times n$ square. Let $R_n$ count all multisets of total area $n^2$ of types $(a,b)$ with $1\\le a\\le b\\le n$. Equivalently,\n$$R_n=[x^{n^2}]\\prod_{1\\le a\\le b\\le n}(1-x^{ab})^{-1},$$\nwhere $[x^{n^2}]$ extracts the coefficient of $x^{n^2}$. Is it true that\n$$\\lim_{n\\to\\infty}\\frac{p(n,n)}{R_n}=1?$$",
+      "title": "Do almost all relaxed square partitions admit a tiling?"
+    },
+    "zh": {
+      "contribution": "题面用有限生成乘积确定松弛计数。Lean 目标用重数和单位格描述同样的多重集及铺砌，并刻画所问的比值极限。",
+      "credit": "Krystian Gajdzica、Robin Visser、Maciej Zakarczemny 和 Błażej Żmija 在第六节第二项提出正方形的比较问题，并援引 Gajdzica 与 Zakarczemny 较早论文的表二作为数值证据。",
+      "motivation": "原作者问，随着正方形的边长增大，能够铺砌的矩形类型多重集数与各块均可单独放入正方形的多重集数相比，相对误差是否趋于零。两种计数已知具有相同的对数首项。",
+      "statement": "对每个正整数 $n$，设 $p(n,n)$ 为能够铺砌 $n\\times n$ 正方形的矩形类型多重集数目。设 $R_n$ 为总面积为 $n^2$、且所有类型 $(a,b)$ 都满足 $1\\le a\\le b\\le n$ 的多重集数目。等价地，\n$$R_n=[x^{n^2}]\\prod_{1\\le a\\le b\\le n}(1-x^{ab})^{-1},$$\n其中 $[x^{n^2}]$ 表示提取 $x^{n^2}$ 的系数。是否有\n$$\\lim_{n\\to\\infty}\\frac{p(n,n)}{R_n}=1?$$",
+      "title": "正方形的松弛分拆是否几乎都能铺砌？"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-145829-AE6F-AlmostAllRelaxedSquarePartitionsAdmitATiling",
+  "review_scope": {
+    "boundary_cases": "The statement excludes n equal to zero through N at least one. For every positive n, the all-unit-square multiset has positive relaxed and tileable witnesses, so the denominator is represented by a nonempty finite subtype.",
+    "correspondence": {
+      "conclusion": "The source asks for a multiplicative asymptotic. The target states that for every positive tolerance the absolute relative error is eventually smaller than that tolerance, with the same direction toward one.",
+      "correspondence": "The finite product accounts for the multiplicity of each individually fitting sorted type. The area equation selects the same coefficient class, and the tiling subtype counts each realizable multiset once.",
+      "definitions": "The source counts rectangle type multisets. Two finite indices shifted by one give the side lengths, and entries with the second index smaller than the first have zero multiplicity.",
+      "hypotheses": "The rectangle sides are positive integers, both are at most the square side, and the total area is the host area. Tileability requires an axis-parallel partition admitting a placement of every copy.",
+      "reviewer": "site-review-EItigUPWQML14FJmfPKYHmBwMnhGEVLzO29Yr41E_cI",
+      "scope": "This is the square subquestion from Section Six item two, with the relaxed count fixed by the full individual-fitting cap in Section Five subsection Two. The cube question and the broader lower-order-term request remain separate.",
+      "source_statement": "The paper's square item asks for multiplicative asymptotics for the rectangle count and the corresponding relaxed count. The frozen statement selects the precise ratio-limit subquestion."
+    },
+    "dependencies": "The target uses Mathlib and ordinary finite cardinality, with geometry encoded through integer placements and coverage of each unit cell exactly once. The generating coefficient follows by expanding each geometric factor by multiplicity.",
+    "domains": "The quantifier ranges over positive real tolerances and natural host side lengths. The witness N is required to be at least one, matching the positive-integer source domain.",
+    "nonvacuity": "The unit-square multiset has total area n squared and tiles the host cell by cell. Thus the relaxed class and the tileable subclass are nonempty for every positive host side.",
+    "preparer": "site-publication-b03821313741dc7db15a4d16cf85c0ed1f267bb3",
+    "reviewer": "site-review-EItigUPWQML14FJmfPKYHmBwMnhGEVLzO29Yr41E_cI",
+    "source_sha256": "84cb45b2e4a24945f84ae79aede918d3ab0dfb576c457fbb57c92124bce36f89",
+    "target_digest": "4db772ed0973e2d3ac36bc2daf159dd20550e45800b1412aadff5e7892001784"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Krystian Gajdzica",
+      "Robin Visser",
+      "Maciej Zakarczemny",
+      "Błażej Żmija"
+    ],
+    "locator": "Section Six, second item, the sentences on squares, page sixteen of the first arXiv version. 第一个 arXiv 版本第十六页，第六节第二项中关于正方形的句子。",
+    "path": "README.md",
+    "prior_credit": "The four authors pose the square question and cite the numerical evidence of Krystian Gajdzica and Maciej Zakarczemny in Table Two of A Note on the Partition Function of a Rectangle. 四位作者提出正方形问题，并援引 Krystian Gajdzica 和 Maciej Zakarczemny 在《A Note on the Partition Function of a Rectangle》表二中的数值证据。",
+    "revision": "b03821313741dc7db15a4d16cf85c0ed1f267bb3",
+    "sha256": "84cb45b2e4a24945f84ae79aede918d3ab0dfb576c457fbb57c92124bce36f89"
+  },
+  "source_digest": "84cb45b2e4a24945f84ae79aede918d3ab0dfb576c457fbb57c92124bce36f89",
+  "sources": {
+    "README.md": {
+      "sha256": "84cb45b2e4a24945f84ae79aede918d3ab0dfb576c457fbb57c92124bce36f89"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let Multiplicities (n : ℕ) : Type := (Fin n × Fin n) → Fin (n * n + 1)\n  let isRelaxed (n : ℕ) (m : Multiplicities n) : Prop :=\n    (∀ t : Fin n × Fin n, t.2 < t.1 → (m t).val = 0) ∧\n      Finset.sum (Finset.univ : Finset (Fin n × Fin n))\n        (fun t => (m t).val * (t.1.val + 1) * (t.2.val + 1)) = n * n\n  let isTileable (n : ℕ) (m : Multiplicities n) : Prop :=\n    let Copy : Type := Σ t : Fin n × Fin n, Fin ((m t).val)\n    ∃ place : Copy → (ℕ × ℕ) × Bool,\n      let leftEdge (i : Copy) : ℕ := (place i).1.1\n      let bottomEdge (i : Copy) : ℕ := (place i).1.2\n      let width (i : Copy) : ℕ :=\n        if (place i).2 = true then i.1.2.val + 1 else i.1.1.val + 1\n      let height (i : Copy) : ℕ :=\n        if (place i).2 = true then i.1.1.val + 1 else i.1.2.val + 1\n      let covers (i : Copy) (x y : ℕ) : Prop :=\n        leftEdge i ≤ x ∧ x < leftEdge i + width i ∧\n          bottomEdge i ≤ y ∧ y < bottomEdge i + height i\n      (∀ i : Copy, leftEdge i + width i ≤ n ∧ bottomEdge i + height i ≤ n) ∧\n        (∀ x y : Fin n, ∃ i : Copy,\n          covers i x.val y.val ∧\n            ∀ j : Copy, covers j x.val y.val → j = i)\n  let relaxedCount (n : ℕ) : ℕ :=\n    Nat.card { m : Multiplicities n // isRelaxed n m }\n  let tilingCount (n : ℕ) : ℕ :=\n    Nat.card { m : Multiplicities n // isRelaxed n m ∧ isTileable n m }\n  ∀ ε : ℝ, 0 < ε → ∃ N : ℕ, 1 ≤ N ∧\n    ∀ n : ℕ, N ≤ n → abs ((tilingCount n : ℝ) / (relaxedCount n : ℝ) - 1) < ε\n",
+    "state": "preparing",
+    "target_digest": "4db772ed0973e2d3ac36bc2daf159dd20550e45800b1412aadff5e7892001784"
+  },
+  "target_id": "proposition"
+}
