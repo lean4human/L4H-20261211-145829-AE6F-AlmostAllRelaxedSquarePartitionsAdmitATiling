@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The square types lie on the diagonal and are retained exactly once. The largest possible multiplicity is the number of unit cells, and the finite range includes that endpoint.",
+      "clause": "sorted-type-area",
+      "conclusion": "The target's relaxed count is the cardinality of exactly those finite multiplicity functions satisfying the area equation, which is the coefficient described in the frozen statement.",
+      "definitions": "The product factor for a type records arbitrary nonnegative multiplicity. The Lean Fin bound is n squared plus one, sufficient because every type has area at least one.",
+      "dependencies": "The identification uses the standard multiplicity expansion of the finite product and the paper's Section Five full cap, where every individually fitting sorted type occurs once.",
+      "hypotheses": "The source requires one side no larger than the other and both no larger than n. The target implements this with Fin indices, plus one, and zeroes entries whose second coordinate is smaller.",
+      "nonvacuity": "The unit type alone realizes the required area for every positive n, so the coefficient class is nonempty and the ratio denominator is meaningful on the asymptotic domain.",
+      "quantifiers": "The source ranges over all sorted positive types up to the host side and all multiplicities with total area equal to the square area; the target has the same finite range.",
+      "scope_and_credit": "Section One gives the rotation convention. Lemma Two dot One and the full caps in Section Five give exactly the individually fitting square types. The same paper poses the square comparison.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero-multiplicity term contributes one, and a type with equal sides still has its own single factor. Coincident exponents add their coefficients without identifying different types.",
+      "clause": "relaxed-coefficient",
+      "conclusion": "Multiplying the factors sums the exponents. Extracting the coefficient at the square area therefore counts exactly the finite multiplicity assignments in the relaxed subtype.",
+      "definitions": "The reciprocal geometric factor contributes one term for each nonnegative multiplicity. The exponent of a selected term is the product of the multiplicity and the tile area.",
+      "dependencies": "The correspondence follows from the area equation and the geometric series expansion of the full-cap power series in Section Five, subsection Two.",
+      "hypotheses": "The piece types form a finite set and every piece has positive area. Consequently a term contributing at the chosen degree uses no multiplicity larger than the area of the host.",
+      "nonvacuity": "The unit-square factor has a term at the host area. The constant terms from the other factors give the all-unit-square contribution to the coefficient.",
+      "quantifiers": "For any fixed positive square side, each individually fitting sorted type contributes its own factor, including distinct types having the same area.",
+      "scope_and_credit": "The coefficient specializes the four-author full-cap generating product to two growing sides of equal length, as used in the square comparison.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The half-open cell inequalities allow two adjacent tiles to share an edge. The Boolean choice has no effect on a square tile and creates no extra counted multiset.",
+      "clause": "tiling-and-multiset-count",
+      "conclusion": "Conversely, rectangles with the specified integer coordinates within the host and unique coverage of every unit cell give a tiling of the closed square by taking the closures of the cells. The tile interiors are disjoint.",
+      "definitions": "The dependent copy index lists every occurrence of each type. Its placement assigns natural lower coordinates and a Boolean that swaps width and height.",
+      "dependencies": "Nat.card is applied to the relaxed subtype and to its conjunction with tileability, so alternate placements do not create extra multiset elements.",
+      "hypotheses": "The paper uses axis-parallel tiles of integer lengths. Horizontal generic slices begin at the host edge and accumulate integer widths, so each left edge is integral. Vertical slices give integral bottom edges by the same argument.",
+      "nonvacuity": "For n positive, assigning multiplicity n squared to the unit type and zero elsewhere satisfies the area equation and has a cellwise placement witness.",
+      "quantifiers": "For any multiset, tileability requires a placement of every copy within the host. Each host cell has a unique covering copy for that placement.",
+      "scope_and_credit": "The definition is the two-dimensional square specialization of Section One, subsection One, in the four-author paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The positive domain includes side one, where the unique unit square fills the whole host. The eventual cutoff excludes side zero from the ratio.",
+      "clause": "unit-square-positivity",
+      "conclusion": "Place one unit square in each host cell. This gives one element of the tileable subtype and one element of the relaxed subtype, so both cardinalities are positive.",
+      "definitions": "The unit type has both indices equal to zero. Its multiplicity is the host area, and every other finite pair index is assigned multiplicity zero.",
+      "dependencies": "The construction uses the positive side length, the unit type of area one, and the bijection between the host cells and the copies of that unit type.",
+      "hypotheses": "Positivity of the host side makes the unit type available. The host area is an allowed multiplicity, and assigning it to the unit type satisfies the area condition.",
+      "nonvacuity": "The explicit finite witness ensures the real denominator is positive for every side in the limit, making division the intended ratio of counts.",
+      "quantifiers": "The same construction gives witnesses for every positive natural host side, independently of the tolerance used in the limiting question.",
+      "scope_and_credit": "The unit pieces occur in the source definitions and full-cap product. The frozen assumptions spell out this consequence of those definitions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The positive cutoff leaves side zero outside the domain, and the unit-square witness makes the relaxed cardinality nonzero at every side in the tail.",
+      "clause": "square-ratio-limit",
+      "conclusion": "The affirmative proposition asserts convergence of the tileable to relaxed ratio to one. Equivalently the fraction of individually fitting multisets admitting a tiling tends to one.",
+      "definitions": "The target divides the real coercion of the tileable cardinality by that of the positive relaxed cardinality and measures the absolute deviation from one.",
+      "dependencies": "The ratio uses the two finite multiset counts, inclusion of the tileable class in the relaxed class, and positivity of the latter for positive host side.",
+      "hypotheses": "The positive real tolerance is arbitrary. The existential natural threshold is at least one, and the inequality must hold at every natural side at or above that threshold.",
+      "nonvacuity": "The proposed limit is a genuine comparison of two finite counts. The source reports only logarithmic agreement so far, leaving this relative-error question open.",
+      "quantifiers": "The source asks for multiplicative asymptotics as n tends to infinity. The target uses the equivalent epsilon definition with one N working for every later natural n.",
+      "scope_and_credit": "The square sentence in the second item of Section Six of the first arXiv version supplies the open comparison. The adjacent cube ratio and the broader lower-order terms have their own scope.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "144b660577527f3cdb19c6a0355ebef9dacf33b68305d38d0a7fb4e45786144d",
+  "repository": "lean4human/L4H-20261211-145829-AE6F-AlmostAllRelaxedSquarePartitionsAdmitATiling",
+  "reviewer_operation": "site-review-EItigUPWQML14FJmfPKYHmBwMnhGEVLzO29Yr41E_cI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Section Six, item two, identifies the proposed multiplicative comparison for squares and reports agreement only at leading logarithmic order. Section One defines the tiling count by multisets modulo rotation, and Lemma Two dot One and Section Five specialize the full-cap product to all individually fitting square types. The frozen manuscript and target cover those types, the area equation, the coefficient, tileability, positivity, and the eventual ratio limit. The cube limit, the broader request for lower-order terms, and both fixed-width questions in item one have independent scope. The earlier table is cited as numerical evidence in the posing paper.",
+  "source_digest": "84cb45b2e4a24945f84ae79aede918d3ab0dfb576c457fbb57c92124bce36f89",
+  "target_id": "proposition"
+}

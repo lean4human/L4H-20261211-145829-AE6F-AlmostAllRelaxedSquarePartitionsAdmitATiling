@@ -24,6 +24,30 @@
           "value": "这个问题问松弛计数能否以趋于零的相对误差给出正方形铺砌计数。已知的对数首项尚未确定该相对误差。"
         }
       },
+      "review": {
+        "boundary_cases": "The statement excludes n equal to zero through N at least one. For every positive n, the all-unit-square multiset has positive relaxed and tileable witnesses, so the denominator is represented by a nonempty finite subtype.",
+        "correspondence": {
+          "conclusion": "The source asks for a multiplicative asymptotic. The target states that for every positive tolerance the absolute relative error is eventually smaller than that tolerance, with the same direction toward one.",
+          "correspondence": "The finite product accounts for the multiplicity of each individually fitting sorted type. The area equation selects the same coefficient class, and the tiling subtype counts each realizable multiset once.",
+          "definitions": "The source counts rectangle type multisets. Two finite indices shifted by one give the side lengths, and entries with the second index smaller than the first have zero multiplicity.",
+          "hypotheses": "The rectangle sides are positive integers, both are at most the square side, and the total area is the host area. Tileability requires an axis-parallel partition admitting a placement of every copy.",
+          "reviewer": "site-review-EItigUPWQML14FJmfPKYHmBwMnhGEVLzO29Yr41E_cI",
+          "scope": "This is the square subquestion from Section Six item two, with the relaxed count fixed by the full individual-fitting cap in Section Five subsection Two. The cube question and the broader lower-order-term request remain separate.",
+          "source_statement": "The paper's square item asks for multiplicative asymptotics for the rectangle count and the corresponding relaxed count. The frozen statement selects the precise ratio-limit subquestion."
+        },
+        "dependencies": "The target uses Mathlib and ordinary finite cardinality, with geometry encoded through integer placements and coverage of each unit cell exactly once. The generating coefficient follows by expanding each geometric factor by multiplicity.",
+        "domains": "The quantifier ranges over positive real tolerances and natural host side lengths. The witness N is required to be at least one, matching the positive-integer source domain.",
+        "evidence": {
+          "audit_sha256": "0e778b9ce25ad382921583211ec0de469768080d707fd8a727f07ab0ef21df38",
+          "owner_pull_request": 1,
+          "proposal_sha256": "144b660577527f3cdb19c6a0355ebef9dacf33b68305d38d0a7fb4e45786144d"
+        },
+        "nonvacuity": "The unit-square multiset has total area n squared and tiles the host cell by cell. Thus the relaxed class and the tileable subclass are nonempty for every positive host side.",
+        "preparer": "site-publication-b03821313741dc7db15a4d16cf85c0ed1f267bb3",
+        "reviewer": "site-review-EItigUPWQML14FJmfPKYHmBwMnhGEVLzO29Yr41E_cI",
+        "source_sha256": "84cb45b2e4a24945f84ae79aede918d3ab0dfb576c457fbb57c92124bce36f89",
+        "target_digest": "4db772ed0973e2d3ac36bc2daf159dd20550e45800b1412aadff5e7892001784"
+      },
       "source": {
         "authors": [
           "Krystian Gajdzica",
@@ -37,7 +61,7 @@
         "revision": "b03821313741dc7db15a4d16cf85c0ed1f267bb3",
         "sha256": "84cb45b2e4a24945f84ae79aede918d3ab0dfb576c457fbb57c92124bce36f89"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "4db772ed0973e2d3ac36bc2daf159dd20550e45800b1412aadff5e7892001784"
     }
   }
