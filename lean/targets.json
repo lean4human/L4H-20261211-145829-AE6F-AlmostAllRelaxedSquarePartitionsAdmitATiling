@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-145829-AE6F-AlmostAllRelaxedSquarePartitionsAdmitATiling",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each positive integer $n$, let $p(n,n)$ count the multisets of rectangle types that can tile the $n\\times n$ square. Let $R_n$ count all multisets of total area $n^2$ of types $(a,b)$ with $1\\le a\\le b\\le n$. Equivalently,\n$$R_n=[x^{n^2}]\\prod_{1\\le a\\le b\\le n}(1-x^{ab})^{-1},$$\nwhere $[x^{n^2}]$ extracts the coefficient of $x^{n^2}$. Is it true that\n$$\\lim_{n\\to\\infty}\\frac{p(n,n)}{R_n}=1?$$",
+          "title": "Do almost all relaxed square partitions admit a tiling?",
+          "value": "It asks whether the relaxed coefficient gives the square tiling count with relative error tending to zero. The known leading logarithmic asymptotic leaves this relative error undetermined."
+        },
+        "zh": {
+          "statement": "对每个正整数 $n$，设 $p(n,n)$ 为能够铺砌 $n\\times n$ 正方形的矩形类型多重集数目。设 $R_n$ 为总面积为 $n^2$、且所有类型 $(a,b)$ 都满足 $1\\le a\\le b\\le n$ 的多重集数目。等价地，\n$$R_n=[x^{n^2}]\\prod_{1\\le a\\le b\\le n}(1-x^{ab})^{-1},$$\n其中 $[x^{n^2}]$ 表示提取 $x^{n^2}$ 的系数。是否有\n$$\\lim_{n\\to\\infty}\\frac{p(n,n)}{R_n}=1?$$",
+          "title": "正方形的松弛分拆是否几乎都能铺砌？",
+          "value": "这个问题问松弛计数能否以趋于零的相对误差给出正方形铺砌计数。已知的对数首项尚未确定该相对误差。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Krystian Gajdzica",
+          "Robin Visser",
+          "Maciej Zakarczemny",
+          "Błażej Żmija"
+        ],
+        "locator": "Section Six, second item, the sentences on squares, page sixteen of the first arXiv version. 第一个 arXiv 版本第十六页，第六节第二项中关于正方形的句子。",
+        "path": "README.md",
+        "prior_credit": "The four authors pose the square question and cite the numerical evidence of Krystian Gajdzica and Maciej Zakarczemny in Table Two of A Note on the Partition Function of a Rectangle. 四位作者提出正方形问题，并援引 Krystian Gajdzica 和 Maciej Zakarczemny 在《A Note on the Partition Function of a Rectangle》表二中的数值证据。",
+        "revision": "b03821313741dc7db15a4d16cf85c0ed1f267bb3",
+        "sha256": "84cb45b2e4a24945f84ae79aede918d3ab0dfb576c457fbb57c92124bce36f89"
+      },
+      "state": "preparing",
+      "target_digest": "4db772ed0973e2d3ac36bc2daf159dd20550e45800b1412aadff5e7892001784"
+    }
+  }
 }
